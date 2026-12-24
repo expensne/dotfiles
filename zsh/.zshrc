@@ -15,9 +15,6 @@ IDEAVIM_HOME="$HOME/dotfiles/ideavim"
 REPO_HOME="$HOME/repos"
 WORKTREE_HOME="$HOME/worktrees"
 
-export EDITOR=/opt/homebrew/bin/nvim
-export VISUAL=/opt/homebrew/bin/nvim
-
 # VI Mode
 set -o vi
 bindkey jj vi-cmd-mode
@@ -32,6 +29,11 @@ export PATH="$PATH:$HOME/.local/bin"
 export PATH="$PATH:$HOME/apps/"
 # - Global NPM
 export PATH="$PATH:$HOME/.npm-global/bin"
+
+# Neovim - ensure Nvim is before homebrew
+export PATH="$HOME/.local/opt/neovim-0.11.7/nvim-macos-arm64/bin:$PATH"
+export EDITOR=nvim
+export VISUAL=nvim
 
 # Java
 export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
