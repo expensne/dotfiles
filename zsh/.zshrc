@@ -256,6 +256,9 @@ alias spotless='mvn spotless:apply -o'
 alias kcli="kubectl"
 alias kctl="kubectl"
 
+# Lazygit
+alias lg="lazygit"
+
 # Dirs
 alias ..="cd .."
 alias ...="cd ../.."
@@ -270,6 +273,19 @@ alias gowt="cd $WORKTREE_HOME"
 # Starship prompt
 eval "$(starship init zsh)"
 
+# Added by codebase-memory-mcp install
+export PATH="/Users/fabian.grosch/.local/bin:$PATH"
+
+# Load rust envs
+if [ -f "$HOME/.cargo/env" ]; then
+  source "$HOME/.cargo/env"
+fi
+
+# Load go envs
+if command -v go >/dev/null 2>&1; then
+  export PATH="$(go env GOPATH)/bin:$PATH"
+fi
+
 # Load .zshrc.corporate
 if [ -f "$ZSH_HOME/.zshrc.corporate" ]; then
   source "$ZSH_HOME/.zshrc.corporate"
@@ -279,7 +295,3 @@ fi
 if [ -f "$ZSH_HOME/.zshrc.secrets" ]; then
   source "$ZSH_HOME/.zshrc.secrets"
 fi
-
-
-# Added by codebase-memory-mcp install
-export PATH="/Users/fabian.grosch/.local/bin:$PATH"
