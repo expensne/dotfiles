@@ -12,6 +12,8 @@ local servers = {
   "pyright",
   "ruff",
   "mypy",
+  -- Rust
+  "rust-analyzer",
   -- Java / Spring: jdtls is managed by nvim-jdtls via ftplugin/java.lua
 }
 
