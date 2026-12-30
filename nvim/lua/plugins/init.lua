@@ -74,17 +74,6 @@ return {
     opts = require("configs.render-markdown").opts,
   },
   {
-    "lukas-reineke/indent-blankline.nvim",
-    opts = { scope = { enabled = false } },
-  },
-  {
-    "nvim-mini/mini.indentscope",
-    event = "User FilePost",
-    opts = {
-      mappings = { object_scope = "", object_scope_with_border = "", goto_top = "", goto_bottom = "" },
-    },
-  },
-  {
     "iamcco/markdown-preview.nvim",
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
     ft = { "markdown" },

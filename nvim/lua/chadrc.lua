@@ -22,7 +22,6 @@ M.base46 = {
     RenderMarkdownH4Bg = { bg = { "black", "green", 18 } },
     RenderMarkdownH5Bg = { bg = { "black", "blue", 18 } },
     RenderMarkdownH6Bg = { bg = { "black", "purple", 18 } },
-    MiniIndentscopeSymbol = { fg = "grey_fg2" },
   },
 }
 

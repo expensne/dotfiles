@@ -18,7 +18,7 @@ function M.config(_, opts)
     ["<C-f>"] = neoscroll.ctrl_f,
   } do
     vim.keymap.set({ "n", "v", "x" }, key, function()
-      scroll { duration = 800 }
+      scroll { duration = 500 }
     end)
   end
 end
