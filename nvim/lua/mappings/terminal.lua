@@ -9,11 +9,11 @@ map("n", "<leader>V", function()
   require("nvchad.term").new { pos = "vsp" }
 end, { desc = "terminal new vertical term" })
 
-map({ "n", "t" }, "<leader>I", function()
+map({ "n", "t" }, "<C-p>", function()
   require("nvchad.term").toggle { pos = "float", id = "ftoggleTerm" }
 end, { desc = "terminal toggleable floating term" })
 
 -- Make it more like IntelliJ
-map({ "n", "t" }, "<C-p>", function()
-  require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
-end, { desc = "terminal toggleable horizontal term" })
+-- map({ "n", "t" }, "<C-p>", function()
+--   require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
+-- end, { desc = "terminal toggleable horizontal term" })
