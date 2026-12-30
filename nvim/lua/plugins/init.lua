@@ -125,4 +125,16 @@ return {
     },
     opts = require "configs.codecompanion",
   },
+  {
+    "christoomey/vim-tmux-navigator",
+    cmd = {
+      "TmuxNavigateLeft",
+      "TmuxNavigateDown",
+      "TmuxNavigateUp",
+      "TmuxNavigateRight",
+    },
+    init = function()
+      vim.g.tmux_navigator_no_mappings = 1
+    end,
+  },
 }
