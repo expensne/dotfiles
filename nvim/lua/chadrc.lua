@@ -7,6 +7,7 @@ local M = {}
 
 M.mason = {
   pkgs = {
+    "jdtls",
     "java-debug-adapter",
     "java-test",
   },
