@@ -32,6 +32,10 @@ require("lazy").setup({
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
 
+for name, highlight in pairs(require("base46").turn_str_to_color(require("chadrc").base46.hl_add)) do
+  vim.api.nvim_set_hl(0, name, highlight)
+end
+
 require "options"
 require "autocmds"
 

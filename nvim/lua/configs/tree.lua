@@ -6,6 +6,9 @@ local opts = {
   filters = {
     custom = { "__pycache__" },
   },
+  renderer = {
+    group_empty = true,
+  },
   view = {
     -- side = "right",
     width = function()
