@@ -16,22 +16,53 @@ if root_dir == nil then
   return
 end
 
--- workspace per project (important)
+local java_home = os.getenv "JAVA_HOME"
+if not java_home or java_home == "" then
+  vim.notify("JAVA_HOME environment variable is not set. Please set it to your JDK path.", vim.log.levels.ERROR)
+  return
+end
+local java = java_home .. "/bin/java"
+if vim.fn.executable(java) ~= 1 then
+  vim.notify("Java executable not found or not executable: " .. java, vim.log.levels.ERROR)
+  return
+end
+
+local lombok_file = io.open(lombok_jar, "rb")
+if not lombok_file then
+  vim.notify("Lombok jar not found or not readable: " .. lombok_jar, vim.log.levels.ERROR)
+  return
+end
+local lombok_header = lombok_file:read(4)
+lombok_file:close()
+if lombok_header ~= "PK\003\004" then
+  vim.notify("Lombok jar has an invalid JAR header: " .. lombok_jar, vim.log.levels.ERROR)
+  return
+end
+
+-- workspace per project
 local project_name = vim.fn.fnamemodify(root_dir, ":p:h:t")
-local workspace_dir = home .. "/.local/share/nvim/jdtls-workspaces/" .. project_name
+local workspace_dir = home
+  .. "/.local/share/nvim/jdtls-workspaces/"
+  .. project_name
+  .. "-"
+  .. vim.fn.sha256(vim.fn.fnamemodify(root_dir, ":p"))
 
 -- macOS launcher (jdtls ships different configs per OS)
 local config_dir = jdtls_path .. "/config_mac"
+if vim.fn.isdirectory(config_dir) ~= 1 then
+  vim.notify("jdtls configuration directory not found: " .. config_dir, vim.log.levels.ERROR)
+  return
+end
 
 -- Find the Equinox launcher jar
-local launcher_jar = vim.fn.glob(jdtls_path .. "/plugins/org.eclipse.equinox.launcher_*.jar")
-if launcher_jar == "" then
-  vim.notify("jdtls launcher jar not found. Is jdtls installed in Mason?", vim.log.levels.ERROR)
+local launcher_jar = vim.fn.glob(jdtls_path .. "/plugins/org.eclipse.equinox.launcher_*.jar", true, true)[1]
+if not launcher_jar or vim.fn.filereadable(launcher_jar) ~= 1 then
+  vim.notify("jdtls launcher jar not found or not readable. Is jdtls installed in Mason?", vim.log.levels.ERROR)
   return
 end
 
 local cmd = {
-  "java",
+  java,
   "-Declipse.application=org.eclipse.jdt.ls.core.id1",
   "-Dosgi.bundles.defaultStartLevel=4",
   "-Declipse.product=org.eclipse.jdt.ls.core.product",
@@ -55,12 +86,6 @@ local cmd = {
   "-data",
   workspace_dir,
 }
-
-local java_home = os.getenv "JAVA_HOME"
-if java_home == nil then
-  vim.notify("JAVA_HOME environment variable is not set. Please set it to your JDK path.", vim.log.levels.ERROR)
-  return
-end
 
 local settings = {
   java = {
@@ -88,12 +113,17 @@ local settings = {
 
 local bundles = {}
 
-local debug_adapter = vim.fn.glob(mason .. "/packages/java-debug-adapter/extension/server/com.microsoft.java.debug.plugin-*.jar", true)
-if debug_adapter ~= "" then
-  vim.list_extend(bundles, { debug_adapter })
-end
+local debug_adapters =
+  vim.fn.glob(mason .. "/packages/java-debug-adapter/extension/server/com.microsoft.java.debug.plugin-*.jar", true, true)
+vim.list_extend(bundles, debug_adapters)
 
-vim.list_extend(bundles, vim.split(vim.fn.glob(mason .. "/packages/java-test/extension/server/*.jar", true), "\n", { trimempty = true }))
+local test_bundles = vim.fn.glob(mason .. "/packages/java-test/extension/server/*.jar", true, true)
+for _, bundle in ipairs(test_bundles) do
+  local name = vim.fn.fnamemodify(bundle, ":t")
+  if name ~= "jacocoagent.jar" and name ~= "com.microsoft.java.test.runner-jar-with-dependencies.jar" then
+    table.insert(bundles, bundle)
+  end
+end
 
 local config = {
   cmd = cmd,
